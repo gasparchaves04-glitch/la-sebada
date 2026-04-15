@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>La Sebada</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #111;
+      color: white;
+    }
+
+    .pantalla {
+      display: none;
+      height: 100vh;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .activa {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 60px;
+      margin: 0;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 30px;
+      color: #ccc;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 16px;
+      border: none;
+      cursor: pointer;
+      background: #2ecc71;
+      color: white;
+      margin: 10px;
+      border-radius: 8px;
+    }
+
+    img {
+      width: 250px;
+      margin: 20px;
+      border-radius: 10px;
+    }
+
+    .stock {
+      font-size: 20px;
+      margin: 10px;
+    }
+
+    .precio {
+      font-size: 22px;
+      margin: 10px;
+      color: #2ecc71;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIO -->
+<div id="inicio" class="pantalla activa">
+  <h1>LA SEBADA</h1>
+  <h2>yerba mate</h2>
+  <button onclick="mostrarProducto()">VER PRODUCTO</button>
+</div>
+
+<!-- PANTALLA PRODUCTO -->
+<div id="producto" class="pantalla">
+  <h1>Yerba Baldo 1kg</h1>
+
+  <!-- 👉 CAMBIÁ POR TU FOTO -->
+  <img src="yerba.jpg" id="imagenProducto">
+
+  <div class="precio">Precio: $10500</div>
+
+  <div class="stock" id="stockTexto"></div>
+
+  <button onclick="comprar()">COMPRAR</button>
+  <button onclick="volver()">VOLVER</button>
+</div>
+
+<!-- PANEL ADMIN -->
+<div style="position:fixed; bottom:10px; right:10px;">
+  <button onclick="activarStock()">Activar stock</button>
+  <button onclick="desactivarStock()">Sin stock</button>
+</div>
+
+<script>
+  let stock = true;
+
+  function mostrarProducto() {
+    document.getElementById("inicio").classList.remove("activa");
+    document.getElementById("producto").classList.add("activa");
+    actualizarStock();
+  }
+
+  function volver() {
+    document.getElementById("producto").classList.remove("activa");
+    document.getElementById("inicio").classList.add("activa");
+  }
+
+  function actualizarStock() {
+    const texto = document.getElementById("stockTexto");
+    if (stock) {
+      texto.innerText = "Stock: Disponible";
+      texto.style.color = "lightgreen";
+    } else {
+      texto.innerText = "Stock: Sin stock";
+      texto.style.color = "red";
+    }
+  }
+
+  function activarStock() {
+    stock = true;
+    actualizarStock();
+  }
+
+  function desactivarStock() {
+    stock = false;
+    actualizarStock();
+  }
+
+  function comprar() {
+    let mensaje = "Hola! Quiero comprar yerba Baldo 1kg de La Sebada";
+    let numero = "5493364370451";
+
+    let url = "https://wa.me/" + numero + "?text=" + encodeURIComponent(mensaje);
+    window.open(url, "_blank");
+  }
+</script>
+
+</body>
+</html>
